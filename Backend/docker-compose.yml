@@ -1,0 +1,14 @@
+services:
+  cloudclass-api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # 生产环境务必改成随机长字符串；LOGIN_CODE 设为固定验证码或对接短信服务
+      TOKEN_SECRET: "please-change-this-secret"
+      # LOGIN_CODE: "123456"
+    volumes:
+      - cloudclass-data:/data
+    restart: unless-stopped
+volumes:
+  cloudclass-data:

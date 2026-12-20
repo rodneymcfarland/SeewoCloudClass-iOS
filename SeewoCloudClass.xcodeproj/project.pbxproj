@@ -1,0 +1,471 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+		EDFFC252A15BA733724CDD2C /* SeewoCloudClassApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB86C8D2BE980B2A7C2E105D /* SeewoCloudClassApp.swift */; };
+
+		521BFE4054DBF1AF493501F4 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900391F4F6DB95B61753C6D3 /* Models.swift */; };
+
+		79AEAD1B4E7C35DE4AF8B809 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 240D030D89FD76B69A67D312 /* APIClient.swift */; };
+
+		4B81DAFB1235524E23307689 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05FF395ED512A3D92CC37C38 /* AppStore.swift */; };
+
+		CA76D21FD7B7BC5A07472768 /* AlbumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E746A35CBCC1DC21B4DB7583 /* AlbumView.swift */; };
+
+		E6B5E79D9B9C61BA4EC64FAA /* AttendanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EA4FB5E9A347DAF0335955B /* AttendanceView.swift */; };
+
+		B22C5631976AC061D3AD63F3 /* ClassroomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC027A501B4A9C9018672947 /* ClassroomView.swift */; };
+
+		E6461278D76E2AB5404D7EB0 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92D34B74A851E23B5CA27C64 /* Components.swift */; };
+
+		4A5C3637A424DC1763EA869E /* EvaluationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EB06EE33D3DCB5728A78A5F /* EvaluationView.swift */; };
+
+		50BE6F117EB4B793B981719C /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06F36CD3933CFDC2A8D2D97A /* HomeView.swift */; };
+
+		9981F9EA24412D96C56B8553 /* LeaveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 737817E5664E0C51BCCBBCB0 /* LeaveView.swift */; };
+
+		371CDD5C12D0DE1BAE4F5574 /* MessagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B0ABFF4865C7CBF5CD99B34 /* MessagesView.swift */; };
+
+		11ACD28818A09B6DC56DA6A8 /* NoticesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AAACD6CAF73E03ACF3E8FCD /* NoticesView.swift */; };
+
+		D6817DE0F9A2E1F93C04A4D7 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FC91B13F9C7DF3F3A6E8BAC /* ProfileView.swift */; };
+
+		2EDDE1127701B186F90AB155 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5826A58559EB4E3FAC36D876 /* RootView.swift */; };
+
+		01DB4FDDBFAC352118810D92 /* ScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0076E92756AA26F554719A /* ScheduleView.swift */; };
+
+		55189C1C2F98B57F000A5D07 /* SeewoCloudClassTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2892D2DE919E30633A0472F /* SeewoCloudClassTests.swift */; };
+
+		C2BEB0A13646DB198814C495 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 32BB636196F91ED59D7A4919 /* Assets.xcassets */; };
+
+		AB86C8D2BE980B2A7C2E105D /* SeewoCloudClassApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeewoCloudClassApp.swift; sourceTree = "<group>"; };
+
+		900391F4F6DB95B61753C6D3 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+
+		240D030D89FD76B69A67D312 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+
+		05FF395ED512A3D92CC37C38 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+
+		E746A35CBCC1DC21B4DB7583 /* AlbumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumView.swift; sourceTree = "<group>"; };
+
+		8EA4FB5E9A347DAF0335955B /* AttendanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttendanceView.swift; sourceTree = "<group>"; };
+
+		FC027A501B4A9C9018672947 /* ClassroomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassroomView.swift; sourceTree = "<group>"; };
+
+		92D34B74A851E23B5CA27C64 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+
+		1EB06EE33D3DCB5728A78A5F /* EvaluationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvaluationView.swift; sourceTree = "<group>"; };
+
+		06F36CD3933CFDC2A8D2D97A /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+
+		737817E5664E0C51BCCBBCB0 /* LeaveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaveView.swift; sourceTree = "<group>"; };
+
+		7B0ABFF4865C7CBF5CD99B34 /* MessagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesView.swift; sourceTree = "<group>"; };
+
+		8AAACD6CAF73E03ACF3E8FCD /* NoticesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoticesView.swift; sourceTree = "<group>"; };
+
+		4FC91B13F9C7DF3F3A6E8BAC /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+
+		5826A58559EB4E3FAC36D876 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+
+		BC0076E92756AA26F554719A /* ScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleView.swift; sourceTree = "<group>"; };
+
+		D2892D2DE919E30633A0472F /* SeewoCloudClassTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeewoCloudClassTests.swift; sourceTree = "<group>"; };
+
+		32BB636196F91ED59D7A4919 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+
+		BB5944C6515D6D2B678426AB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+
+		8BCB7E3B202BB75AAFE1B1DC /* SeewoCloudClass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SeewoCloudClass.app; sourceTree = BUILT_PRODUCTS_DIR; };
+
+		6835773A78C20D6EB54F02C6 /* SeewoCloudClassTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SeewoCloudClassTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+
+		36357E738657B5B9FF879165 = {
+			isa = PBXGroup;
+			children = (
+				2D09089D21CB81AA7F2DF144 /* App */,
+				405BBECA6B13774F18F8A332 /* Models */,
+				BEDD39D680B19EDE49B3CE10 /* Resources */,
+				58D1A92AE703F089FC5E4885 /* Services */,
+				0D7645ACD26384109C59511C /* Views */,
+			);
+			path = SeewoCloudClass;
+			sourceTree = "<group>";
+		};
+
+		2D09089D21CB81AA7F2DF144 = {
+			isa = PBXGroup;
+			children = (
+				AB86C8D2BE980B2A7C2E105D /* SeewoCloudClassApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+
+		405BBECA6B13774F18F8A332 = {
+			isa = PBXGroup;
+			children = (
+				900391F4F6DB95B61753C6D3 /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+
+		BEDD39D680B19EDE49B3CE10 = {
+			isa = PBXGroup;
+			children = (
+				32BB636196F91ED59D7A4919 /* Assets.xcassets */,
+				BB5944C6515D6D2B678426AB /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+
+		58D1A92AE703F089FC5E4885 = {
+			isa = PBXGroup;
+			children = (
+				240D030D89FD76B69A67D312 /* APIClient.swift */,
+				05FF395ED512A3D92CC37C38 /* AppStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+
+		0D7645ACD26384109C59511C = {
+			isa = PBXGroup;
+			children = (
+				E746A35CBCC1DC21B4DB7583 /* AlbumView.swift */,
+				8EA4FB5E9A347DAF0335955B /* AttendanceView.swift */,
+				FC027A501B4A9C9018672947 /* ClassroomView.swift */,
+				92D34B74A851E23B5CA27C64 /* Components.swift */,
+				1EB06EE33D3DCB5728A78A5F /* EvaluationView.swift */,
+				06F36CD3933CFDC2A8D2D97A /* HomeView.swift */,
+				737817E5664E0C51BCCBBCB0 /* LeaveView.swift */,
+				7B0ABFF4865C7CBF5CD99B34 /* MessagesView.swift */,
+				8AAACD6CAF73E03ACF3E8FCD /* NoticesView.swift */,
+				4FC91B13F9C7DF3F3A6E8BAC /* ProfileView.swift */,
+				5826A58559EB4E3FAC36D876 /* RootView.swift */,
+				BC0076E92756AA26F554719A /* ScheduleView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+
+		9D93B964854DADE8B189F8CB = {
+			isa = PBXGroup;
+			children = (
+				D2892D2DE919E30633A0472F /* SeewoCloudClassTests.swift */,
+			);
+			path = SeewoCloudClassTests;
+			sourceTree = "<group>";
+		};
+
+		B9340614599AB78F485950C7 = {
+			isa = PBXGroup;
+			children = (
+				2F3A6B1E78F896718625FF06 /* Products */,
+				36357E738657B5B9FF879165 /* SeewoCloudClass */,
+				9D93B964854DADE8B189F8CB /* SeewoCloudClassTests */,
+			);
+			sourceTree = "<group>";
+		};
+
+		2F3A6B1E78F896718625FF06 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8BCB7E3B202BB75AAFE1B1DC /* SeewoCloudClass.app */,
+				6835773A78C20D6EB54F02C6 /* SeewoCloudClassTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+
+		2FB286088BD0BF8AE88E0D78 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDFFC252A15BA733724CDD2C /* SeewoCloudClassApp.swift in Sources */,
+				521BFE4054DBF1AF493501F4 /* Models.swift in Sources */,
+				79AEAD1B4E7C35DE4AF8B809 /* APIClient.swift in Sources */,
+				4B81DAFB1235524E23307689 /* AppStore.swift in Sources */,
+				CA76D21FD7B7BC5A07472768 /* AlbumView.swift in Sources */,
+				E6B5E79D9B9C61BA4EC64FAA /* AttendanceView.swift in Sources */,
+				B22C5631976AC061D3AD63F3 /* ClassroomView.swift in Sources */,
+				E6461278D76E2AB5404D7EB0 /* Components.swift in Sources */,
+				4A5C3637A424DC1763EA869E /* EvaluationView.swift in Sources */,
+				50BE6F117EB4B793B981719C /* HomeView.swift in Sources */,
+				9981F9EA24412D96C56B8553 /* LeaveView.swift in Sources */,
+				371CDD5C12D0DE1BAE4F5574 /* MessagesView.swift in Sources */,
+				11ACD28818A09B6DC56DA6A8 /* NoticesView.swift in Sources */,
+				D6817DE0F9A2E1F93C04A4D7 /* ProfileView.swift in Sources */,
+				2EDDE1127701B186F90AB155 /* RootView.swift in Sources */,
+				01DB4FDDBFAC352118810D92 /* ScheduleView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		9E88FEF503C1E40FDF23CCDE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		B156C1E46BE15DE52AC798A1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C2BEB0A13646DB198814C495 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		253B7D7D35FBA95AB93123FF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55189C1C2F98B57F000A5D07 /* SeewoCloudClassTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		56361F60CA31B6C99997FAC5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		CEF6360BABEEC5F0BD5D8647 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		2254342BECCEAFBD04538E0A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E3435DDA2687639586BF0B70 /* SeewoCloudClass */;
+			targetProxy = 431387EB7262E1CFC79B125E /* PBXContainerItemProxy */;
+		};
+
+		431387EB7262E1CFC79B125E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E3435DDA2687639586BF0B70;
+			remoteInfo = SeewoCloudClass;
+		};
+
+		E3435DDA2687639586BF0B70 /* app */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5505F9AF814A7F0992DE2402 /* Build configuration list for PBXNativeTarget "SeewoCloudClass" */;
+			buildPhases = (
+				2FB286088BD0BF8AE88E0D78 /* Sources */,
+				9E88FEF503C1E40FDF23CCDE /* Frameworks */,
+				B156C1E46BE15DE52AC798A1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+
+			);
+			name = SeewoCloudClass;
+			productName = SeewoCloudClass;
+			productReference = 8BCB7E3B202BB75AAFE1B1DC /* SeewoCloudClass.app */;
+			productType = "com.apple.product-type.application";
+		};
+
+		5DED2D04DB49D4091162647E /* test */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E5A230C5C352779E4F6499D2 /* Build configuration list for PBXNativeTarget "SeewoCloudClassTests" */;
+			buildPhases = (
+				253B7D7D35FBA95AB93123FF /* Sources */,
+				56361F60CA31B6C99997FAC5 /* Frameworks */,
+				CEF6360BABEEC5F0BD5D8647 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2254342BECCEAFBD04538E0A /* PBXTargetDependency */,
+			);
+			name = SeewoCloudClassTests;
+			productName = SeewoCloudClassTests;
+			productReference = 6835773A78C20D6EB54F02C6 /* SeewoCloudClassTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+
+		969595A508627F35A110362C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = -Onone;
+			};
+			name = Debug;
+		};
+
+		4C95F91A6D5CD87BB5DB8FDD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = Release;
+		};
+
+		7EF2517A8FE63F4681EC5EEA /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				969595A508627F35A110362C,
+				4C95F91A6D5CD87BB5DB8FDD,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+		C0DD1C3E4BFC124D878FE440 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SeewoCloudClass/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.SeewoCloudClass;
+				PRODUCT_NAME = $(TARGET_NAME);
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+
+		699FCDBED06EC64C8A6B513F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SeewoCloudClass/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.SeewoCloudClass;
+				PRODUCT_NAME = $(TARGET_NAME);
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+
+		5505F9AF814A7F0992DE2402 /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0DD1C3E4BFC124D878FE440,
+				699FCDBED06EC64C8A6B513F,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+		B1F05F06510EE3683971BC0B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = $(TEST_HOST);
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.SeewoCloudClassTests;
+				PRODUCT_NAME = $(TARGET_NAME);
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = $(BUILT_PRODUCTS_DIR)/SeewoCloudClass.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SeewoCloudClass;
+			};
+			name = Debug;
+		};
+
+		D7748B0D11C986601399B73D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = $(TEST_HOST);
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.SeewoCloudClassTests;
+				PRODUCT_NAME = $(TARGET_NAME);
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = $(BUILT_PRODUCTS_DIR)/SeewoCloudClass.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SeewoCloudClass;
+			};
+			name = Release;
+		};
+
+		E5A230C5C352779E4F6499D2 /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1F05F06510EE3683971BC0B,
+				D7748B0D11C986601399B73D,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					E3435DDA2687639586BF0B70 = { CreatedOnToolsVersion = 16.0; };
+					5DED2D04DB49D4091162647E = { CreatedOnToolsVersion = 16.0; TestTargetID = E3435DDA2687639586BF0B70; };
+				};
+			};
+			buildConfigurationList = 7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "SeewoCloudClass" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = ( en, "zh-Hans", Base );
+			mainGroup = B9340614599AB78F485950C7;
+			productRefGroup = 2F3A6B1E78F896718625FF06 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E3435DDA2687639586BF0B70 /* SeewoCloudClass */,
+				5DED2D04DB49D4091162647E /* SeewoCloudClassTests */,
+			);
+		};
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

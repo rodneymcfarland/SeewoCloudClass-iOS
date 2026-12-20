@@ -1,0 +1,61 @@
+name: Build iOS App
+
+# 推送到 GitHub 后自动在 macOS 云端构建；也可在 Actions 页手动触发。
+# 产物：未签名 IPA + 模拟器 .app（在该次运行的 Artifacts 里下载）。
+# 未签名 IPA 不能直接装到未越狱 iPhone，需用自己的 Apple ID 经
+# Xcode / AltStore / Sideloadly 重签名，或配置开发者证书做签名构建。
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build for iOS Simulator
+        run: |
+          xcodebuild \
+            -project SeewoCloudClass.xcodeproj \
+            -scheme SeewoCloudClass \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Archive for iOS device (unsigned)
+        run: |
+          xcodebuild \
+            -project SeewoCloudClass.xcodeproj \
+            -scheme SeewoCloudClass \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/SeewoCloudClass.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            archive
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/SeewoCloudClass.xcarchive/Products/Applications/SeewoCloudClass.app build/Payload/
+          cd build && zip -qry SeewoCloudClass-unsigned.ipa Payload
+          ls -lh SeewoCloudClass-unsigned.ipa
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: SeewoCloudClass-iOS
+          path: |
+            build/SeewoCloudClass-unsigned.ipa
+            build/DerivedData/Build/Products/Release-iphonesimulator/SeewoCloudClass.app
+          if-no-files-found: error

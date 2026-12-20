@@ -1,0 +1,15 @@
+# Xcode / iOS
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.ipa
+*.dSYM.zip
+
+# Backend
+*.db
+__pycache__/
+.env
+
+# 系统
+.DS_Store
