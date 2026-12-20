@@ -310,7 +310,7 @@
 				SWIFT_VERSION = 5.0;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-				SWIFT_OPTIMIZATION_LEVEL = -Onone;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
 		};
@@ -348,7 +348,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = SeewoCloudClass/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.SeewoCloudClass;
 				PRODUCT_NAME = $(TARGET_NAME);
@@ -370,7 +370,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = SeewoCloudClass/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.SeewoCloudClass;
 				PRODUCT_NAME = $(TARGET_NAME);
@@ -404,7 +404,7 @@
 				PRODUCT_NAME = $(TARGET_NAME);
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = $(BUILT_PRODUCTS_DIR)/SeewoCloudClass.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SeewoCloudClass;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SeewoCloudClass.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SeewoCloudClass";
 			};
 			name = Debug;
 		};
@@ -422,7 +422,7 @@
 				PRODUCT_NAME = $(TARGET_NAME);
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = $(BUILT_PRODUCTS_DIR)/SeewoCloudClass.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SeewoCloudClass;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SeewoCloudClass.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SeewoCloudClass";
 			};
 			name = Release;
 		};
