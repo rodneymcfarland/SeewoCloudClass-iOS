@@ -1,8 +1,7 @@
 import Foundation
 import SwiftUI
 
-/// Single source of truth. 本地持久化保证离线可用；启用后端同步后，
-/// 登录/拉取走 APIClient，每次增删改都会同步到 Backend/server.py。
+/// Single source of truth. 纯本地版：全部数据保存在设备本地，无需服务器。
 @MainActor
 final class AppStore: ObservableObject {
     @Published var user: AppUser? { didSet { save() } }
@@ -15,17 +14,11 @@ final class AppStore: ObservableObject {
     @Published var evaluations: [EvaluationRecord] = [] { didSet { save() } }
     @Published var duties: [DutyAssignment] = [] { didSet { save() } }
     @Published var devices: [ClassDevice] = [] { didSet { save() } }
-    @Published var classMotto: String = "" { didSet { save(); pushSettings() } }
-    @Published var notificationsEnabled: Bool = true { didSet { save(); pushSettings() } }
-    @Published var apiBaseURL: String = "http://127.0.0.1:8080" { didSet { save() } }
-    @Published var useBackend: Bool = false { didSet { save() } }
-    @Published var authToken: String? { didSet { save() } }
-    @Published var syncMessage: String = ""
+    @Published var classMotto: String = "" { didSet { save() } }
+    @Published var notificationsEnabled: Bool = true { didSet { save() } }
 
-    private let key = "seewo.cloudclass.snapshot.v2"
+    private let key = "seewo.cloudclass.snapshot.v3"
     private var loading = true
-    private var applyingRemote = false
-    private var client: APIClient { APIClient(baseURL: apiBaseURL, token: authToken) }
 
     init() {
         if let data = UserDefaults.standard.data(forKey: key),
@@ -41,8 +34,7 @@ final class AppStore: ObservableObject {
         user = s.user; students = s.students; lessons = s.lessons; notices = s.notices
         leaves = s.leaves; conversations = s.conversations; album = s.album
         evaluations = s.evaluations; duties = s.duties; devices = s.devices
-        classMotto = s.classMotto; notificationsEnabled = s.notificationsEnabled; apiBaseURL = s.apiBaseURL
-        useBackend = s.useBackend; authToken = s.authToken
+        classMotto = s.classMotto; notificationsEnabled = s.notificationsEnabled
     }
 
     private func save() {
@@ -50,19 +42,13 @@ final class AppStore: ObservableObject {
         let snap = AppSnapshot(user: user, students: students, lessons: lessons, notices: notices,
                                leaves: leaves, conversations: conversations, album: album,
                                evaluations: evaluations, duties: duties, devices: devices,
-                               classMotto: classMotto, notificationsEnabled: notificationsEnabled,
-                               apiBaseURL: apiBaseURL, useBackend: useBackend, authToken: authToken)
+                               classMotto: classMotto, notificationsEnabled: notificationsEnabled)
         if let data = try? JSONEncoder().encode(snap) {
             UserDefaults.standard.set(data, forKey: key)
         }
     }
 
-    func resetDemoData() {
-        let keepURL = apiBaseURL, keepBackend = useBackend, keepToken = authToken
-        loading = true; apply(Self.seed(keepUser: user))
-        apiBaseURL = keepURL; useBackend = keepBackend; authToken = keepToken
-        loading = false; save()
-    }
+    func resetDemoData() { loading = true; apply(Self.seed(keepUser: user)); loading = false; save() }
 
     // MARK: Derived
     var isTeacher: Bool { user?.role == .teacher }
@@ -73,91 +59,12 @@ final class AppStore: ObservableObject {
     var sortedNotices: [Notice] { notices.sorted { ($0.isPinned ? 1 : 0, $0.date) > ($1.isPinned ? 1 : 0, $1.date) } }
     var leaderboard: [Student] { students.sorted { $0.points > $1.points } }
 
-    // MARK: Auth & backend sync
+    // MARK: Auth（本地演示登录）
     func login(name: String, role: UserRole, phone: String, code: String = "1234") {
-        if useBackend {
-            syncMessage = "正在连接后端登录…"
-            Task { await loginRemote(name: name, role: role, phone: phone, code: code) }
-        } else {
-            syncMessage = ""
-            user = AppUser(name: name.isEmpty ? defaultName(for: role) : name, role: role,
-                           phone: phone, school: "阳光实验小学", className: "三年级（2）班")
-        }
+        user = AppUser(name: name.isEmpty ? defaultName(for: role) : name, role: role,
+                       phone: phone, school: "阳光实验小学", className: "三年级（2）班")
     }
-
-    private func loginRemote(name: String, role: UserRole, phone: String, code: String) async {
-        do {
-            let res = try await APIClient(baseURL: apiBaseURL, token: nil)
-                .login(name: name, role: role, phone: phone, code: code)
-            authToken = res.token
-            user = res.user
-            await pullBootstrap()
-        } catch {
-            syncMessage = "登录失败：\(error.localizedDescription)（请确认后端已启动、地址正确）"
-        }
-    }
-
-    func testConnection() {
-        syncMessage = "正在测试连接…"
-        Task {
-            do {
-                _ = try await APIClient(baseURL: apiBaseURL, token: nil).health()
-                syncMessage = "连接成功：\(apiBaseURL)"
-            } catch {
-                syncMessage = "连接失败：\(error.localizedDescription)"
-            }
-        }
-    }
-
-    func syncNow() { Task { await pullBootstrap() } }
-
-    private func pullBootstrap() async {
-        guard useBackend, authToken != nil else { return }
-        do {
-            let b = try await client.bootstrap()
-            applyingRemote = true
-            students = b.students; lessons = b.lessons; notices = b.notices; leaves = b.leaves
-            conversations = b.conversations; album = b.album; evaluations = b.evaluations
-            duties = b.duties; devices = b.devices
-            classMotto = b.classMotto; notificationsEnabled = b.notificationsEnabled
-            applyingRemote = false
-            syncMessage = "已与后端同步 · \(Fmt.time(Date()))"
-        } catch {
-            applyingRemote = false
-            syncMessage = "同步失败：\(error.localizedDescription)"
-        }
-    }
-
-    /// 把单个对象 PUT 到后端（不存在则创建），失败只提示、不回滚本地数据。
-    private func push<T: Encodable>(_ path: String, _ item: T) {
-        guard useBackend, authToken != nil, !applyingRemote else { return }
-        let c = client
-        Task {
-            do {
-                let _: APIClient.Empty = try await c.put(path, body: item)
-                syncMessage = "已同步到后端 · \(Fmt.time(Date()))"
-            } catch {
-                syncMessage = "同步失败：\(error.localizedDescription)"
-            }
-        }
-    }
-
-    private func pushSettings() {
-        guard !loading else { return }
-        push("/class/settings", APIClient.Settings(classMotto: classMotto,
-                                                   notificationsEnabled: notificationsEnabled))
-    }
-
-    private func removeRemote(_ path: String) {
-        guard useBackend, authToken != nil else { return }
-        let c = client
-        Task {
-            do { try await c.delete(path); syncMessage = "已同步到后端 · \(Fmt.time(Date()))" }
-            catch { syncMessage = "同步失败：\(error.localizedDescription)" }
-        }
-    }
-
-    func logout() { user = nil; authToken = nil; syncMessage = "" }
+    func logout() { user = nil }
     private func defaultName(for role: UserRole) -> String {
         switch role { case .teacher: return "李老师"; case .parent: return "王小明家长"; case .student: return "王小明" }
     }
@@ -167,86 +74,66 @@ final class AppStore: ObservableObject {
         guard let i = students.firstIndex(where: { $0.id == student.id }) else { return }
         students[i].attendance = status
         students[i].checkInTime = (status == .present || status == .late) ? Fmt.time(Date()) : nil
-        push("/class/students/\(students[i].id)", students[i])
     }
-    func addLesson(_ lesson: Lesson) { lessons.append(lesson); push("/class/lessons/\(lesson.id)", lesson) }
-    func deleteLesson(_ lesson: Lesson) {
-        lessons.removeAll { $0.id == lesson.id }; removeRemote("/class/lessons/\(lesson.id)")
-    }
+    func addLesson(_ lesson: Lesson) { lessons.append(lesson) }
+    func deleteLesson(_ lesson: Lesson) { lessons.removeAll { $0.id == lesson.id } }
     func publishNotice(title: String, body: String, category: String, pinned: Bool, poster: Bool) {
         let notice = Notice(title: title, body: body, author: user?.name ?? "老师", date: Date(),
                             isPinned: pinned, isFullscreenPoster: poster, category: category)
         notices.insert(notice, at: 0)
-        push("/class/notices/\(notice.id)", notice)
         if poster {
             for i in devices.indices {
                 devices[i].posterMode = true
-                push("/class/devices/\(devices[i].id)", devices[i])
             }
         }
     }
-    func deleteNotice(_ notice: Notice) {
-        notices.removeAll { $0.id == notice.id }; removeRemote("/class/notices/\(notice.id)")
-    }
+    func deleteNotice(_ notice: Notice) { notices.removeAll { $0.id == notice.id } }
     func submitLeave(student: String, type: String, reason: String, start: Date, end: Date) {
         let leave = LeaveRequest(studentName: student, type: type, reason: reason, start: start, end: end,
                                  applicant: user?.name ?? "家长", status: .pending, createdAt: Date())
         leaves.insert(leave, at: 0)
-        push("/class/leaves/\(leave.id)", leave)
     }
     func decideLeave(_ leave: LeaveRequest, approved: Bool) {
         guard let i = leaves.firstIndex(where: { $0.id == leave.id }) else { return }
         leaves[i].status = approved ? .approved : .rejected
-        push("/class/leaves/\(leaves[i].id)", leaves[i])
         if approved, let s = students.firstIndex(where: { $0.name == leave.studentName }) {
             students[s].attendance = .leave
-            push("/class/students/\(students[s].id)", students[s])
         }
     }
     func sendMessage(in conversation: Conversation, text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, let i = conversations.firstIndex(where: { $0.id == conversation.id }) else { return }
         conversations[i].messages.append(ChatMessage(sender: user?.name ?? "我", text: trimmed, date: Date(), isMine: true))
-        push("/class/conversations/\(conversations[i].id)", conversations[i])
     }
     func markRead(_ conversation: Conversation) {
         guard let i = conversations.firstIndex(where: { $0.id == conversation.id }),
               conversations[i].unread != 0 else { return }
         conversations[i].unread = 0
-        push("/class/conversations/\(conversations[i].id)", conversations[i])
     }
     func addAlbumItem(title: String, caption: String, imageData: Data?) {
         let item = AlbumItem(title: title, caption: caption, date: Date(), symbol: "photo.fill",
                              hue: Double.random(in: 0...1), imageData: imageData)
         album.insert(item, at: 0)
-        push("/class/album/\(item.id)", item)
     }
-    func deleteAlbumItem(_ item: AlbumItem) {
-        album.removeAll { $0.id == item.id }; removeRemote("/class/album/\(item.id)")
-    }
+    func deleteAlbumItem(_ item: AlbumItem) { album.removeAll { $0.id == item.id } }
     func evaluate(_ student: Student, delta: Int, reason: String) {
         guard let i = students.firstIndex(where: { $0.id == student.id }) else { return }
         students[i].points = max(0, students[i].points + delta)
         let record = EvaluationRecord(studentName: student.name, delta: delta, reason: reason,
                                       teacher: user?.name ?? "老师", date: Date())
         evaluations.insert(record, at: 0)
-        push("/class/students/\(students[i].id)", students[i])
-        push("/class/evaluations/\(record.id)", record)
     }
     func toggleDuty(_ duty: DutyAssignment) {
         guard let i = duties.firstIndex(where: { $0.id == duty.id }) else { return }
         duties[i].done.toggle()
-        push("/class/duties/\(duties[i].id)", duties[i])
     }
     func updateDevice(_ device: ClassDevice) {
         guard let i = devices.firstIndex(where: { $0.id == device.id }) else { return }
         devices[i] = device
-        push("/class/devices/\(device.id)", device)
     }
     func updateGoal(student: Student, goal: String) {
         guard let i = students.firstIndex(where: { $0.id == student.id }) else { return }
         students[i].goal = goal
-        push("/class/students/\(students[i].id)", students[i])
     }
 
     // MARK: Seed data
@@ -336,10 +223,7 @@ final class AppStore: ObservableObject {
                             isPoweredOn: true, posterMode: false, volume: 0.5, brightness: 0.9, firmware: "v5.0.4")
             ],
             classMotto: "向阳而生，逐光而行",
-            notificationsEnabled: true,
-            apiBaseURL: "http://127.0.0.1:8080",
-            useBackend: false,
-            authToken: nil
+            notificationsEnabled: true
         )
     }
 }

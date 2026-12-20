@@ -31,4 +31,3 @@ iOS App 只能用 macOS 上的 Xcode 编译（Apple 的限制，Linux/Windows �
 ## 常见问题
 
 - **Bundle ID 冲突**：把工程里的 `com.example.SeewoCloudClass` 改成你自己的唯一标识。
-- **真机连不上后端**：手机与电脑同一 Wi-Fi，App 服务器地址填电脑局域网 IP（如 `http://192.168.1.10:8080`），不要填 127.0.0.1。

@@ -10,7 +10,6 @@
 
 		521BFE4054DBF1AF493501F4 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900391F4F6DB95B61753C6D3 /* Models.swift */; };
 
-		79AEAD1B4E7C35DE4AF8B809 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 240D030D89FD76B69A67D312 /* APIClient.swift */; };
 
 		4B81DAFB1235524E23307689 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05FF395ED512A3D92CC37C38 /* AppStore.swift */; };
 
@@ -46,7 +45,6 @@
 
 		900391F4F6DB95B61753C6D3 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 
-		240D030D89FD76B69A67D312 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
 
 		05FF395ED512A3D92CC37C38 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
 
@@ -128,7 +126,6 @@
 		58D1A92AE703F089FC5E4885 = {
 			isa = PBXGroup;
 			children = (
-				240D030D89FD76B69A67D312 /* APIClient.swift */,
 				05FF395ED512A3D92CC37C38 /* AppStore.swift */,
 			);
 			path = Services;
@@ -190,7 +187,6 @@
 			files = (
 				EDFFC252A15BA733724CDD2C /* SeewoCloudClassApp.swift in Sources */,
 				521BFE4054DBF1AF493501F4 /* Models.swift in Sources */,
-				79AEAD1B4E7C35DE4AF8B809 /* APIClient.swift in Sources */,
 				4B81DAFB1235524E23307689 /* AppStore.swift in Sources */,
 				CA76D21FD7B7BC5A07472768 /* AlbumView.swift in Sources */,
 				E6B5E79D9B9C61BA4EC64FAA /* AttendanceView.swift in Sources */,

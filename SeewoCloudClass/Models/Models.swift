@@ -179,25 +179,8 @@ struct AppSnapshot: Codable {
     var devices: [ClassDevice]
     var classMotto: String
     var notificationsEnabled: Bool
-    var apiBaseURL: String
-    var useBackend: Bool
-    var authToken: String?
 }
 
-/// GET /class/bootstrap 的响应（与后端 Backend/server.py 对应）
-struct Bootstrap: Codable {
-    var students: [Student]
-    var lessons: [Lesson]
-    var notices: [Notice]
-    var leaves: [LeaveRequest]
-    var conversations: [Conversation]
-    var album: [AlbumItem]
-    var evaluations: [EvaluationRecord]
-    var duties: [DutyAssignment]
-    var devices: [ClassDevice]
-    var classMotto: String
-    var notificationsEnabled: Bool
-}
 
 // MARK: - Formatting helpers
 

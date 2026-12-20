@@ -98,14 +98,7 @@ struct LoginView: View {
                 Button("一键体验演示账号") { store.login(name: "", role: role, phone: "13800000000") }
                     .font(.subheadline)
 
-                if !store.syncMessage.isEmpty {
-                    Text(store.syncMessage).font(.footnote)
-                        .foregroundStyle(store.syncMessage.contains("失败") ? .red : Theme.primary)
-                        .multilineTextAlignment(.center)
-                }
-                Text(store.useBackend
-                     ? "已启用后端同步：登录将请求 \(store.apiBaseURL)"
-                     : "当前为本地演示模式；登录后可在「我的 → 服务器设置」启用后端同步。")
+                Text("纯本地版：全部功能离线可用，数据保存在本机，无需服务器。")
                     .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
             .padding(20)

@@ -1,6 +1,6 @@
 # 希沃云班 · iOS 完整工程（SwiftUI）
 
-原生 SwiftUI 实现的「希沃云班」风格智慧班级 App，教师 / 家长 / 学生三角色，开箱即用（内置演示数据 + 本地持久化），并含可直接部署的后端服务。
+原生 SwiftUI 实现的「希沃云班」风格智慧班级 App，教师 / 家长 / 学生三角色，开箱即用（内置演示数据 + 本地持久化），纯本地运行、无需服务器。
 
 ## 运行
 
@@ -25,7 +25,7 @@
 | 班级 | 班训编辑、成员列表、学生详情（学期目标/家长信息/评价记录） |
 | 值日 | 每周值日安排、完成打勾 |
 | 设备管控 | 云班牌/智慧黑板在线状态、电源、海报模式、音量、亮度、远程重启 |
-| 我的 | 身份切换、通知开关、服务器设置、恢复演示数据、退出登录 |
+| 我的 | 身份切换、通知开关、恢复演示数据、退出登录 |
 
 所有增删改都会通过 `AppStore` 持久化到本地（UserDefaults JSON 快照），重启 App 不丢失。
 
@@ -36,22 +36,10 @@ SeewoCloudClass/
 ├── App/SeewoCloudClassApp.swift        # 入口
 ├── Models/Models.swift                 # 全部数据模型（Codable）
 ├── Services/
-│   ├── AppStore.swift                  # 状态管理 + 演示数据 + 持久化
-│   └── APIClient.swift                 # 后端接口层（URLSession）
+│   └── AppStore.swift                  # 状态管理 + 演示数据 + 本地持久化
 ├── Views/                              # 12 个 SwiftUI 页面文件
 └── Resources/                          # Info.plist、App 图标、主题色
 SeewoCloudClassTests/                   # 单元测试
 ```
 
-## 后端（已接入，可直接运行）
-
-工程内含完整后端 `Backend/`（Python 零依赖 + SQLite + 令牌鉴权），iOS 端已完成对接：
-
-```bash
-cd Backend && python3 server.py     # 或 docker compose up -d --build
-curl http://127.0.0.1:8080/health   # 验证启动
-```
-
-App 内「我的 → 服务器设置」打开「启用后端同步」，模拟器地址填 `http://127.0.0.1:8080`（真机填电脑局域网 IP），测试连接成功后退出重新登录，即从后端拉取数据，之后所有增删改自动同步。接口表、配置与上线建议见 `Backend/README.md`；接口自测：`python3 -m unittest discover -s Backend/tests -v`。
-
-> 说明：希沃官方服务（云班牌/希沃魔方）接口需要学校或合作方授权，本工程不内置任何官方账号与凭据；演示数据均为虚构。正式上架请使用自有品牌与授权接口，并遵守 App Store 审核规范。
+> 说明：纯本地版，全部功能离线可用，数据保存在本机；演示数据均为虚构。
