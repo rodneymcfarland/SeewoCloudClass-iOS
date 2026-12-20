@@ -208,13 +208,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 
-		B156C1E46BE15DE52AC798A1 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
+		B156C1E46BE15DE52AC798A1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				C2BEB0A13646DB198814C495 /* Assets.xcassets in Resources */,
@@ -235,16 +234,14 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 
-		CEF6360BABEEC5F0BD5D8647 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
+		CEF6360BABEEC5F0BD5D8647 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
